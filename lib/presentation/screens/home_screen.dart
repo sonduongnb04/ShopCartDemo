@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/services/cart_service.dart';
 import '../widgets/cart_icon_widget.dart';
 import 'product_list_screen.dart';
 import 'cart_screen.dart';
@@ -25,6 +27,27 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('🛍️ Shopping Cart Demo'),
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
         actions: [
+          // Gọi Service Demo: In tổng tiền
+          Consumer(
+            builder: (context, ref, child) {
+              return IconButton(
+                icon: const Icon(Icons.print_rounded),
+                tooltip: 'In log tổng tiền (Service Demo)',
+                onPressed: () {
+                  // Sử dụng ref.read() để gọi method từ cartServiceProvider
+                  ref.read(cartServiceProvider).printCartTotal();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Đã in log tổng tiền thông qua CartService!',
+                      ),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                },
+              );
+            },
+          ),
           // CartIconWidget sử dụng CONSUMER
           // Tự động cập nhật khi giỏ hàng thay đổi
           CartIconWidget(

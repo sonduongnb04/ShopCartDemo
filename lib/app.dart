@@ -16,7 +16,6 @@ class MyApp extends StatelessWidget {
           brightness: Brightness.light,
         ),
         useMaterial3: true,
-        // Sử dụng Google Fonts Roboto - hỗ trợ tiếng Việt
         textTheme: GoogleFonts.robotoTextTheme(Theme.of(context).textTheme),
         appBarTheme: const AppBarTheme(centerTitle: true, elevation: 2),
       ),

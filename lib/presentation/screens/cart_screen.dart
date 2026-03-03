@@ -130,8 +130,8 @@ class CartScreen extends StatelessWidget {
           ),
           ElevatedButton(
             onPressed: () {
-              // Gọi method clearCart
-              ref.read(cartProvider.notifier).clearCart();
+              // Gọi method clearCart thông qua Service
+              ref.read(cartServiceProvider).clearCartFromService();
               Navigator.pop(context);
             },
             style: ElevatedButton.styleFrom(
@@ -139,24 +139,6 @@ class CartScreen extends StatelessWidget {
               foregroundColor: Colors.white,
             ),
             child: const Text('Xóa tất cả'),
-          ),
-          // DEMO Service Button
-          TextButton(
-            onPressed: () {
-              // Demo usage of CartService
-              // This shows how to access provider logic via a service
-              final service = ref.read(cartServiceProvider);
-              service.printCartTotal();
-              service.clearCartFromService();
-              Navigator.pop(context);
-
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Called CartService! Check console.'),
-                ),
-              );
-            },
-            child: const Text('Test Service (Logs)'),
           ),
         ],
       ),
